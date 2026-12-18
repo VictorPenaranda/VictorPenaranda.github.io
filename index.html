@@ -1,82 +1,572 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Page setup -->
-    <meta charset="utf-8">
-    <title>Victor Peñaranda-Vélez</title>
-    <meta name="description" content="Personal website to share some of my scientific explorations and engineering solutions.">
-    <meta name="author" content="Victor Peñaranda-Vélez">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="favicon.png">
-  
-    <!-- Stylesheets -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet" type="text/css">
-    <link href="https://googleapis.com" rel="stylesheet" type="text/css">
-    
-    <!-- Custom styles -->
-    <link href="style.css" rel="stylesheet" type="text/css">
-    
-    <!-- jQuery (Updated to 3.7.1) -->
-    <script src="https://jquery.com" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  </head>
-  
-  <body>
-    <header id="header">
-      <h1>Victor Peñaranda-Vélez</h1>
-      
-      <nav>
-        <ul class="main-menu">
-          <li><a href="#intro">intro</a></li>
-          <li><a href="#about">about</a></li>
-          <li><a href="#contact">contact</a></li>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Peñaranda-Vélez — Resume & Career Profile</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #f1f5f9;
+      --header-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --border: #334155;
+      --tag-bg: #0f172a;
+      --header-bg: rgba(11, 17, 32, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    nav {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s, background-color 0.25s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Profile Header / Hero */
+    .profile-header {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .role-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-header h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .meta-info {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .summary {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--tag-bg);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .job-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .job-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .job-company {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .job-bullets {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .job-bullets li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Education & Certifications Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-card .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card .date {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Categorized Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Clean Print / Save-as-PDF Styling */
+    @media print {
+      header, .hero-actions, footer {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section {
+        padding: 1.5rem 0;
+      }
+      .job-card, .info-card {
+        border: none;
+        padding: 0 0 1rem 0;
+      }
+    }
+
+    .photo-frame {
+        width: 100%;
+        max-width: 561px;        /* Adjust the maximum width as needed */
+        aspect-ratio: 4 / 3;     /* Change to 1 / 1, 16 / 9, 3 / 4, etc. */
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+  .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;       /* Fills the box cleanly without stretching */
+        object-position: center; /* Keeps the center (or 'top' for portraits) visible */
+        display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">Victor Peñaranda-Vélez</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </nav>
-    </header>
-   
-    <main id="container">
-      <div class="inner">
-        <div id="content">
-          
-          <div id="intro" class="content-region hide">
-            <h2>Overview</h2>
-            <p>
-              Hydrology, atmospheric sciences, and engineering applications work together as an interconnected system to understand how water moves through the Earth and how societies design and live around it. Hydrology is the Earth science focused on the occurrence, circulation, distribution, quality, and storage of water, especially freshwater in rivers, lakes, wetlands, snowpack, soil moisture, and aquifers. Its backbone is the hydrologic cycle, linking evaporation, transpiration, precipitation, infiltration, groundwater flow, and surface runoff within an interconnected system of physical processes.
-            </p>
-            <p>
-              Atmospheric sciences study the physics, chemistry, and dynamics of the air envelope surrounding Earth, covering weather forecasting, long-term climate behavior, cloud formation, radiation, and air quality. Where it meets hydrology is hydrometeorology, which analyzes storm intensity, rainfall patterns, evapotranspiration, and atmospheric moisture transport so hydrologists know what inputs a watershed is actually receiving and how they are related to each other.
-            </p>
-            <p>
-              Applied and engineering hydrology translates water-cycle and weather data into quantitative designs and risk controls. This website is thought as a resource for scientific and engineering solutions to some challenges in hydrology and atmospheric sciences, drawing upon my professional experience in these fields.
-            </p>
-          </div>
-          
-          <div id="about" class="content-region hide">
-            <h2>About Me</h2>
-            <p>
-              I am a Civil Engineer with Master’s and PhD degrees in Water Resources Engineering. My primary research interests lie in understanding and modeling the complex physical processes occurring in the atmosphere and hydrological catchments. I ground my scientific work in statistics and probability theory, which have guided my exploration of specialized scientific concepts and advanced computational techniques to better understand the complexities of nature.
-            </p>
-            <p>
-              Throughout my scientific career, I have developed engineering solutions and technologies tailored to specific communities to simplify engineering workflows and improve their efficiency and accuracy. Accordingly, I have focused part of my work on enhancing decision-making for water resources assessment and optimizing design strategies for water infrastructure.
-            </p>
-          </div>
-          
-          <div id="contact" class="content-region hide">
-            <h2>Contact</h2>
-            <p>
-              Email: <a href="mailto:victor.penaranda@atmosfera.unam.edu.mx">victor.penaranda@atmosfera.unam.edu.mx</a> / 
-              <a href="mailto:vmpenarandav@gmail.com">vmpenarandav@gmail.com</a>
-            </p>
-          </div>
-          
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark or light mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Career Profile Header -->
+    <section class="profile-header">
+      <div class="photo-frame">
+        <img src="profilephoto.jpg" alt="profile photo" />
+      </div>
+      <div class="role-badge">Water Resources Engineering | Hydrology | Climate and Atmospheric Sciences </div>
+      <h1>Victor Peñaranda-Vélez</h1>
+      <div class="meta-info">
+        <span>📍 Bogotá, Colombia</span>
+        <span>✉️ vmpenarandav@gmail.com</span>
+      </div>
+      <p class="summary">
+        I am a Civil Engineer with Master's and PhD degrees in Water Resources Engineering. 
+        Results-driven professional with 10+ years of experience supporting cross-functional engineering teams, 
+        streamlining operations, and delivering measurable research products. Passionate about solving complex problems 
+        with clear, scalable engineering solutions. I ground my scientific work in statistics, probability theory, 
+        and fractal geometry, which have guided my exploration of specialized scientific concepts and advanced computational 
+        techniques to better understand the complexities of nature.
+      </p>
+      <div class="hero-actions">
+        <a href="publications.html" class="btn btn-secondary">Publications</a>
+        <a href="cv_prf.pdf" download="cv_prf.pdf" class="btn btn-secondary">CV</a>
+        <button onclick="window.print()" class="btn btn-secondary">Print / Save</button>
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <h2>Education & Certifications</h2>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>B.S. Civil Engineering</h3>
+          <div class="sub">Universidad Militar Nueva Granada</div>
+          <div class="date">Graduated 2004</div>
+        </div>
+        <div class="info-card">
+          <h3>M.Sc. Water Resources Engineering</h3>
+          <div class="sub">Universidad Nacional de Colombia</div>
+          <div class="date">Graduated 2008</div>
+        </div>
+        <div class="info-card">
+          <h3>Ph.D. Water Resources Engineering</h3>
+          <div class="sub">Universidad Nacional de Colombia</div>
+          <div class="date">Graduated 2020</div>
         </div>
       </div>
-    </main>
+    </section>
 
-    <footer>  
-      Bogotá, CO. December, 2026.
-    </footer>
-    
-    <!-- Load additional JS scripts here -->
-    <script type="text/javascript" src="script.js"></script>
-  </body>
+    <!-- Core Skills -->
+    <section id="skills">
+      <h2>Core Competencies</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Technical & Tools</h3>
+          <div class="tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag">Excel / Analytics</span>
+            <span class="tag">SQL</span>
+            <span class="tag">GNU Bash</span>
+            <span class="tag">QGIS</span>
+            <span class="tag">ArcGIS</span>
+            <span class="tag">HEC-HMS</span>
+            <span class="tag">HEC-RAS</span>
+            <span class="tag">EPANET</span>
+            <span class="tag">SWMM</span>
+            <span class="tag">AutoCAD</span>
+            <span class="tag">Word</span>
+            <span class="tag">LaTeX</span>
+            <span class="tag">PowerPoint</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Domain & Leadership</h3>
+          <div class="tags">
+            <span class="tag">Project Management</span>
+            <span class="tag">Strategic Planning</span>
+            <span class="tag">Stakeholder Alignment</span>
+            <span class="tag">Critical Thinking</span>
+            <span class="tag">Data & Statistical Analysis</span>
+            <span class="tag">Programming & Simulations</span>
+            <span class="tag">Critical Thinking</span>
+            <span class="tag">Risk & Reliability Assessment</span>
+            <span class="tag">Quality & Reproducibility</span>
+            <span class="tag">Technical Writing</span>
+            <span class="tag">Research & Development</span>
+            <span class="tag">Integrity & Responsibility</span>
+            <span class="tag">Lifelong Learning</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">English (Advanced)</span>
+            <span class="tag">Spanish (Native)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact & Links</h2>
+      <p class="summary">Open to new opportunities, consulting, or professional networking.</p>
+      <div class="contact-links">
+        <a href="mailto:vmpenarandav@gmail.com">Email</a>
+        <a href="https://orcid.org/0000-0002-4591-0388" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://www.linkedin.com/in/victormanuelpenarandavelez/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/VictorPenaranda" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.youtube.com/@vmpenarandav/" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Victor Peñaranda-Vélez. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      } else {
+        root.removeAttribute("data-theme");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      }
+    }
+
+    // Load saved preference (defaults to clean light mode)
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem("theme", nextTheme);
+    });
+  </script>
+
+</body>
 </html>
