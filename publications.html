@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Peñaranda-Vélez — Publications</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --tag-bg: #f1f5f9;
+      --header-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --border: #334155;
+      --tag-bg: #0f172a;
+      --header-bg: rgba(11, 17, 32, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    nav {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s, background-color 0.25s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Publication Cards */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .pub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .pub-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .pub-year {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pub-type {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .pub-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-authors {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pub-authors strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pub-venue {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pub-link {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .pub-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bibtex-box {
+      display: none;
+      margin-top: 0.85rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    .bibtex-box.open {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Victor Peñaranda-Vélez</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html">About</a></li>
+          <li><a href="index.html#education">Education</a></li>
+          <li><a href="publications.html" class="active">Publications</a></li>
+          <li><a href="index.html#projects" >Projects</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark or light mode">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <a href="index.html" class="back-link">&larr; Back to About</a>
+      <h1>Publications & Research</h1>
+      <p class="subtitle">
+        Peer-reviewed journal articles, conference proceedings, and working papers. Filter by category below or view BibTeX citations.
+      </p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="journal">Journal Articles</button>
+      <button class="filter-btn" data-filter="preprint">Preprints</button>
+      <button class="filter-btn" data-filter="bookchapter">Book Chapters</button>
+      <button class="filter-btn" data-filter="conference">Conferences</button>
+    </div>
+
+    <!-- Publications List -->
+    <div class="pub-list">
+
+      <!-- Publication 20 -->
+      <article class="pub-card" data-category="preprint">
+        <div class="pub-meta">
+          <span class="pub-year">2026</span>
+          <span class="pub-type">Preprint</span>
+        </div>
+        <h2 class="pub-title">The influence of large-scale weather patterns on potential wind energy fields over Mexico</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, Ochoa-Moya, C., & Quintanar, A.
+        </div>
+        <div class="pub-venue">Earth ArXiv Preprint arXiv:10.31223/X5MB8G</div>
+        <div class="pub-actions">
+          <a href="https://doi.org/10.31223/X5MB8G" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/086SoTz6HKPJlXLJZbKpp-fbA" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2026')">BibTeX</button>
+        </div>
+        <pre id="bib-2026" class="bibtex-box">@misc{penaranda2026,
+title={The Influence of Large-Scale Weather Patterns on Potential Wind Energy Fields over Mexico},
+author={Pe\~naranda-V\'elez, Victor and Ochoa-Moya, Carlos and Quintanar, Arturo},
+year={2026},
+eprint={10.31223/X5MB8G},
+archivePrefix={Earth ArXiv}
+}</pre>
+      </article>
+
+      <!-- Publication 19 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2025</span>
+          <span class="pub-type">Conference</span>
+        </div>
+        <h2 class="pub-title">Evaluación del error del pronóstico de energía eólica basada en regímenes de tiempo meteorológico.</h2>
+        <div class="pub-authors">
+          Ochoa-Moya, C., <strong>Peñaranda-Vélez, V.</strong>, Quintanar, A.
+        </div>
+        <div class="pub-venue">Reunión Anual 2025 de la Unión Geofísica Mexicana</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/02fEUrNz1eh6KKPsEB332ZWuQ" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2025')">BibTeX</button>
+        </div>
+        <pre id="bib-2025" class="bibtex-box">@inproceedings{2025,
+    title={Evaluaci\'on del error del pron\'ostico de energ\'ia e\'olica basada en reg\'imenes de tiempo meteorol\'ogico},
+    author={Ochoa-Moya, C. and Pe\~naranda-V\'elez, V. and Quintanar, A.},
+    booktitle={{Reunión Anual 2025 de la Unión Geofísica Mexicana}},
+    year={2025}
+}</pre>
+      </article>
+
+      <!-- Publication 18 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2024</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">An approach for modeling the orographic–forcing effect via random cascades and the long‐term statistics of Mexico City's daily precipitation.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, Ochoa-Moya, C., Quintanar, A. & Vivoni, E.
+        </div>
+        <div class="pub-venue">Journal of Geophysical Research: Atmospheres, Vol. 129, Issue: 12, pp. e2023JD040023</div>
+        <div class="pub-actions">
+          <a href="https://doi.org/10.1029/2023JD040023" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/06cjUQTZC-DeRKv51V8WGZlvA" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2024b')">BibTeX</button>
+        </div>
+        <pre id="bib-2024b" class="bibtex-box">@article{penaranda2024,
+author = {Pe\~naranda-V\'elez, Victor M. and Quintanar, Arturo I. and Ochoa-Moya, Carlos A. and Vivoni, Enrique R.},
+title = {An approach for modeling the orographic–forcing effect via random cascades and the long‐term statistics of Mexico City's daily precipitation},
+journal = {{Journal of Geophysical Research: Atmospheres}},
+volume = {129},
+number = {12},
+pages = {e2023JD040023},
+keywords = {precipitation, multiplicative random cascade, downscaling approach, orographic forcing effect, space-time structures, tropical rainfall},
+doi = {https://doi.org/10.1029/2023JD040023},
+url = {https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2023JD040023},
+abstract = {Abstract The orographic effect on the spatial structure of precipitation is a fundamental problem in hydrometeorology that still requires a better understanding of the physical processes involved in the emergence of rainfall patterns and their complex statistical structure. In tropical regions, where meteorological measurements are notoriously sparse and data quality control is often poor or missing, the study of precipitation modeling and prediction is challenging. This research aims to show an innovative approach based on a random cascade downscaling method to generate high-resolution precipitation products from coarse-scale precipitation products. This approach also includes a topographic enhancement function for describing the altitudinal variability of precipitation and a numerical diffusion filter to lessen the blockiness problem of random cascades. The suggested approach was applied to analyze some long-term precipitation statistics in the metropolitan area of Mexico City. The model result agrees closely with the temporal statistics of the selected precipitation products and reflects complex orographic constraints. The proposed downscaling approach becomes an alternative to expensive computational methods and allows urban hydrology applications and analysis of small watersheds to incorporate the effects of complex orography.},
+year = {2024}
+}</pre>
+      </article>
+
+      <!-- Publication 17 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2024</span>
+          <span class="pub-type">Conference Lecture</span>
+        </div>
+        <h2 class="pub-title">The topographic random cascade approach for downscaling and extreme event modeling of coarse-scale precipitation products over complex terrain regions.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, Ochoa-Moya, C., Quintanar, A. & Vivoni, E.
+        </div>
+        <div class="pub-venue">58th CMOS Congress - Extreme Event in a Changing Climate</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0f5txg0QzRup-9m4t7xX8voBg" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2024a')">BibTeX</button>
+        </div>
+        <pre id="bib-2024a" class="bibtex-box">@inproceedings{2024,
+    title={The topographic random cascade approach for downscaling and extreme event modeling of coarse-scale precipitation products over complex terrain regions},
+    author={Pe\~naranda-V\'elez, V. and Ochoa-Moya, C. and Quintanar, A. and Vivoni, E.},
+    booktitle={{58th CMOS Congress - Extreme Event in a Changing Climate}},
+    year={2024}
+}</pre>
+      </article>
+
+      <!-- Publication 16 -->
+      <article class="pub-card" data-category="bookchapter">
+        <div class="pub-meta">
+          <span class="pub-year">2023</span>
+          <span class="pub-type">Book Chapter</span>
+        </div>
+        <h2 class="pub-title">Reflexiones sobre la configuración de modelos de adaptación al cambio climático y sus interacciones con la sociedad: un análisis desde la gobernanza.</h2>
+        <div class="pub-authors">
+          Montañez, N. & <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Hacia un futuro sostenible: ordenamiento territorial, turismo responsable y participación comunitaria. Centro de Investigaciones y Altos Estudios Legislativos.</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/046AplmqnfV9a1X_aXADoWs2A" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2023d')">BibTeX</button>
+        </div>
+        <pre id="bib-2023d" class="bibtex-box">@incollection{montanez2023,
+  author    = {Monta\~nez, N. and Pe\~naranda-V\'elez, V.},
+  title     = {Reflexiones sobre la configuraci\'on de modelos de adaptaci'on al cambio clim\'atico y sus interacciones con la sociedad: un an\'alisis desde la gobernanza},
+  booktitle = {Hacia un futuro sostenible: ordenamiento territorial, turismo responsable y participación comunitaria},
+  editor    = {G\'omez, L. and Aparicio Katherine},
+  publisher = {{Centro de Investigaciones y Altos Estudios Legislativos}},
+  year      = {2023},
+  pages     = {209--237},
+  chapter   = {7},
+  address   = {Bogot\'a, Colombia}
+}</pre>
+      </article>
+
+      <!-- Publication 15 -->
+      <article class="pub-card" data-category="bookchapter">
+        <div class="pub-meta">
+          <span class="pub-year">2023</span>
+          <span class="pub-type">Book Chapter</span>
+        </div>
+        <h2 class="pub-title">Multiscaling description of the space-time structure of rainfall.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, Puente, C. E., Mesa, Ó. & Quintanar, A.
+        </div>
+        <div class="pub-venue">Fractal Analysis - Applications and Updates. IntechOpen.</div>
+        <div class="pub-actions">
+          <a href="http://dx.doi.org/10.5772/intechopen.1001894" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/04c0gAswsUNZRz8qi5tF0st0g" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2023c')">BibTeX</button>
+        </div>
+        <pre id="bib-2023c" class="bibtex-box">@incollection{penaranda2023c,
+  author    = {Pe\~naranda-V\'elez, Victor and Puente, Carlos E. and Mesa, \'Oscar and Quintanar, A.},
+  title     = {Multiscaling description of the space-time structure of rainfall},
+  booktitle = {{Fractal Analysis - Applications and Updates}},
+  publisher = {IntechOpen},
+  year      = {2023},
+  pages     = {1--15},
+  chapter   = {1},
+  address   = {London, United Kingdom}
+}</pre>
+      </article>
+
+      <!-- Publication 14 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2023</span>
+          <span class="pub-type">Conference</span>
+        </div>
+        <h2 class="pub-title">¡La estructura compleja pero predecible de la precipitación!.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Celebración del Día de la Meteorología en el Instituto de Ciencias de la Atmósfera y Cambio Climático, 2023</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0f6kqZM7m4M9GL7fuDXxCRhGw" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2023b')">BibTeX</button>
+        </div>
+        <pre id="bib-2023b" class="bibtex-box">@inproceedings{penaranda2023b,
+    title={¡La estructura compleja pero predecible de la precipitación!},
+    author={Pe\~naranda-V\'elez, V.},
+    booktitle={{Celebraci\'on del D'ia de la Meteorolog\'ia en el Instituto de Ciencias de la Atm\'osfera y Cambio Clim\'atico}},
+    year={2023}
+}</pre>
+      </article>
+
+      <!-- Publication 13 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2023</span>
+          <span class="pub-type">Conference</span>
+        </div>
+        <h2 class="pub-title">Reconstrucción espacio - temporal de campos de precipitación de alta resolución en locaciones con topografía de montaña empleando técnicas de modelación de procesos de múltiples escalas.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Seminario del Instituto de Ciencias de la Atmósfera y Cambio Climático, 2023</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/055_SL7pXXcCSZlq5shgvWaNQ" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2023a')">BibTeX</button>
+        </div>
+        <pre id="bib-2023a" class="bibtex-box">@inproceedings{penaranda2023a,
+    title={Reconstrucci\'on espacio - temporal de campos de precipitaci\'on de alta resoluci\'on en locaciones con topograf\'ia de monta\~na empleando t\'ecnicas de modelaci\'on de procesos de m\'ultiples escalas},
+    author={Pe\~naranda-V\'elez, V.},
+    booktitle={{Seminario del Instituto de Ciencias de la Atm\'osfera y Cambio Clim\'atico}},
+    year={2023}
+}</pre>
+      </article>
+
+      <!-- Publication 12 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2021</span>
+          <span class="pub-type">Conference</span>
+        </div>
+        <h2 class="pub-title">Identificación y predicción de eventos extremos de precipitación empleando técnicas derivadas de la geometría fractal.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">3er Congreso Latino de Investigación en Cambio Climático</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0fb-Qy8Nz999WfPmlBPWa4yvw" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2021')">BibTeX</button>
+        </div>
+        <pre id="bib-2021" class="bibtex-box">@inproceedings{penaranda2021,
+    title={Identificaci\'on y predicci\'on de eventos extremos de precipitaci\'on empleando t\'ecnicas derivadas de la geometr\'ia fractal},
+    author={Pe\~naranda-V\'elez, V.},
+    booktitle={{3er Congreso Latino de Investigaci\'on en Cambio Clim\'atico}},
+    year={2021}
+}</pre>
+      </article>
+
+      <!-- Publication 11 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2020</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">Multifractal space-time dynamic of mesoscale tropical rainfall.</h2>
+        <div class="pub-authors">
+          Monroy, E. R., <strong>Peñaranda-Vélez, V.</strong> & Rousta, I.
+        </div>
+        <div class="pub-venue">International Journal of Engineering and Technology, Vol. 11:6, pp. 1222-1228</div>
+        <div class="pub-actions">
+          <a href="https://dx.doi.org/10.21817/ijet/2019/v11i6/191106027" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0d9fHwtR7ygrhjEE7qGzersyQ" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2020')">BibTeX</button>
+        </div>
+        <pre id="bib-2020" class="bibtex-box">@article{monroy2020,
+author = {Monroy, Edgar Ricardo and Pe\~naranda-V\'elez, Victor and Rousta, Iman},
+title = {Multifractal space-time dynamic of mesoscale tropical rainfall},
+journal = {{International Journal of Engineering and Technology}},
+year = {2020},
+volume = {11},
+number = {6},
+pages = {1222--1228}
+}</pre>
+      </article>
+
+      <!-- Publication 10 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2019</span>
+          <span class="pub-type">Conference</span>
+        </div>
+        <h2 class="pub-title">Ingeniería fractal y sus aplicaciones en el estudio de la precipitación.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">1er Congreso Internacional en Ingeniería Civil: desarrollo sustentable y ética profesional</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/086zlNilkp73eyCXUhShuYvpg" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2019')">BibTeX</button>
+        </div>
+        <pre id="bib-2019" class="bibtex-box">@inproceedings{penaranda2019,
+    title={Ingenier\'ia fractal y sus aplicaciones en el estudio de la precipitaci\'on},
+    author={Pe\~naranda-V\'elez, V.},
+    booktitle={{1er Congreso Internacional en Ingenier\'ia Civil: desarrollo sustentable y \'etica profesional}},
+    year={2019}
+}</pre>
+      </article>
+
+      <!-- Publication 9 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2018</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">A geometric approach for the modeling of heterogeneity in physical structures and processes in water sources.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, Monroy, E. R., & Iman, R
+        </div>
+        <div class="pub-venue">International Journal of Engineering and Technology, Vol. 10:6, pp. 1806-1812</div>
+        <div class="pub-actions">
+          <a href="https://dx.doi.org/10.21817/ijet/2018/v10i6/181006092" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0421ii5gvH0P5v08s_tg9ux2w" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2018')">BibTeX</button>
+        </div>
+        <pre id="bib-2018" class="bibtex-box">@article{penaranda2018,
+author = {Pe\~naranda-V\'elez, Victor and Monroy, Edgar Ricardo and Iman, R.},
+title = {A geometric approach for the modeling of heterogeneity in physical structures and processes in water sources},
+journal = {{International Journal of Engineering and Technology}},
+year = {2018},
+volume = {10},
+number = {6},
+pages = {1806--1812}
+}</pre>
+      </article>
+
+      <!-- Publication 8 -->
+      <article class="pub-card" data-category="bookchapter">
+        <div class="pub-meta">
+          <span class="pub-year">2018</span>
+          <span class="pub-type">Book Chapter</span>
+        </div>
+        <h2 class="pub-title">Un enfoque geométrico para la modelación de la heterogeneidad en estructuras y procesos físicos en acuíferos.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong> & Monroy, E. R.
+        </div>
+        <div class="pub-venue">Casos de ingeniería: el recurso hídrico en el contexto rural y urbano. Fundación Universitaria Agraria de Colombia</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0c2rxFGUUnu5Fnd1TulV_UMLA" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2018')">BibTeX</button>
+        </div>
+        <pre id="bib-2018" class="bibtex-box">@incollection{penaranda2018,
+  author    = {Pe\~naranda-V\'elez, Victor and Monroy, Ricardo},
+  title     = {Un enfoque geom\'etrico para la modelaci\'on de la heterogeneidad en estructuras y procesos f\'isicos en acu\'iferos},
+  booktitle = {{Casos de ingenier\'ia: el recurso h\'idrico en el contexto rural y urbano}},
+  editor    = {Monroy, Edgar Ricardo},
+  publisher = {{Fundaci\'on Universitaria Agraria de Colombia}},
+  year      = {2018},
+  pages     = {81--93},
+  chapter   = {7},
+  address   = {Bogot\'a, Colombia}
+}</pre>
+      </article>
+
+      <!-- Publication 7 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2015</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">Complejidad de la estructura espacio-temporal de la precipitación.</h2>
+        <div class="pub-authors">
+          Mesa, O. & <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Revista de la Academia Colombiana de Ciencias Exactas, Físicas y Naturales, Vol. 39:152, pp. 304-320</div>
+        <div class="pub-actions">
+          <a href="http://dx.doi.org/10.18257/raccefyn.196" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0a3libAA0FJ66JKoCGzlASZ8w" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2015')">BibTeX</button>
+        </div>
+        <pre id="bib-2015" class="bibtex-box">@article{mesa2015,
+author = {Mesa, \'Oscar and Pe\~naranda-V\'elez, Victor},
+title = {Complejidad de la estructura espacio-temporal de la precipitaci\'on},
+journal = {{Revista de la Academia Colombiana de Ciencias Exactas, F\'isicas y Naturales}},
+year = {2015},
+volume = {39},
+number = {152},
+pages = {304--320}
+}</pre>
+      </article>
+
+      <!-- Publication 6 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2013</span>
+          <span class="pub-type">Conference Poster</span>
+        </div>
+        <h2 class="pub-title">Rainfall complex pattern trend via multifractal analysis.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">HydroEco2013, Hydrology and Ecology: Emerging patterns, breakthroughs and challenges.</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/012pmoHeIJxoqxunainZP5HOw" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2013')">BibTeX</button>
+        </div>
+        <pre id="bib-2013" class="bibtex-box">@inproceedings{2013,
+    title={Rainfall complex pattern trend via multifractal analysis},
+    author={Pe\~naranda-V\'elez, Victor},
+    booktitle={{HydroEco2013, Hydrology and Ecology: Emerging patterns, breakthroughs and challenges}},
+    year={2013}
+}</pre>
+      </article>
+
+      <!-- Publication 5 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2012</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">Identificación de los parámetros del modelo del número de curva y su incertidumbre mensual en la cuenca alta del río Bogotá.</h2>
+        <div class="pub-authors">
+          Corredor, J. & <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Ciencia e Ingeniería Neogranadina, Vol. 22:1, pp. 75-93</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/04c7_6e7Yfes5wtK3HMsg8-zw" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2012')">BibTeX</button>
+        </div>
+        <pre id="bib-2012" class="bibtex-box">@article{corredor2012,
+author = {Corredor, Jorge and Pe\~naranda-V\'elez, Victor},
+title = {Identificaci\'on de los par\'ametros del modelo del n\'umero de curva y su incertidumbre mensual en la cuenca alta del r\'io Bogot\'a},
+journal = {{Ciencia e Ingenier\'ia Neogranadina}},
+year = {2012},
+volume = {22},
+number = {1},
+pages = {75--93}
+}</pre>
+      </article>
+
+      <!-- Publication 4 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2011</span>
+          <span class="pub-type">Conference Poster</span>
+        </div>
+        <h2 class="pub-title">Rainfall complex pattern trend via multifractal analysis.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">HydroEco2011, Hydrology and Ecology: Ecosystems, Groundwater and Surface Water.</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/04aV4awD3mMMKMH0rVoq67Q5Q" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2011')">BibTeX</button>
+        </div>
+        <pre id="bib-2011" class="bibtex-box">@inproceedings{2011,
+    title={Rainfall complex pattern trend via multifractal analysis},
+    author={Pe\~naranda-V\'elez, Victor},
+    booktitle={{HydroEco2011, Hydrology and Ecology: Ecosystems, Groundwater and Surface Water}},
+    year={2011}
+}</pre>
+      </article>
+
+      <!-- Publication 3 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2010</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">Pursuing an integrated vision into water resources management.</h2>
+        <div class="pub-authors">
+          Montañez, N. & <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Revista de la Escuela Colombiana de Ingeniería, Issue: 77, pp. 37-42</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/05eM1jG8FwljsYtJv_exatiKw" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2010')">BibTeX</button>
+        </div>
+        <pre id="bib-2010" class="bibtex-box">@article{penaranda2010,
+author = {Monta\~nez, Nancy and Pe\~naranda-V\'elez, Victor},
+title = {Pursuing an integrated vision into water resources management},
+journal = {{Revista de la Escuela Colombiana de Ingenier\'ia}},
+year = {2010},
+number = {77},
+pages = {37--42}
+}</pre>
+      </article>
+
+      <!-- Publication 2 -->
+            <article class="pub-card" data-category="conference">
+        <div class="pub-meta">
+          <span class="pub-year">2008</span>
+          <span class="pub-type">Conference Paper</span>
+        </div>
+        <h2 class="pub-title">Multifractalidad en la Lluvia de Bogotá D.C.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>, & Obregon, N.
+        </div>
+        <div class="pub-venue">ENIP 2008, Encuentro Nacional de Investigación en Posgrados</div>
+        <div class="pub-actions">
+          <a href="#" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0ddcr18nTn_GIR-a5QUJf3CKg" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2008')">BibTeX</button>
+        </div>
+        <pre id="bib-2008" class="bibtex-box">@inproceedings{2008,
+    title={Multifractalidad en la lluvia de {B}ogot\'a {D.C.}},
+    author={Pe\~naranda-V\'elez, Victor and Obregon, Nelson},
+    booktitle={{ENIP 2008, Encuentro Nacional de Investigaci\'on en Posgrados}},
+    year={2008}
+}</pre>
+      </article>
+  
+      <!-- Publication 1 -->
+      <article class="pub-card" data-category="journal">
+        <div class="pub-meta">
+          <span class="pub-year">2003</span>
+          <span class="pub-type">Journal Article</span>
+        </div>
+        <h2 class="pub-title">Desarrollo de algoritmos en matlab de las curvas de relaciones hidráulicas para sección transversal circular.</h2>
+        <div class="pub-authors">
+          <strong>Peñaranda-Vélez, V.</strong>
+        </div>
+        <div class="pub-venue">Ciencia e Ingeniería Neogranadina, Issue: 13, pp. 82-92</div>
+        <div class="pub-actions">
+          <a href="https://www.redalyc.org/pdf/911/91101309.pdf" target="_blank" rel="noopener" class="pub-link">DOI</a>
+          <a href="https://www.icloud.com/iclouddrive/0e1jcvIecRpBhkW3Rtb-UevnQ" target="_blank" rel="noopener" class="pub-link">PDF</a>
+          <button class="pub-link" onclick="toggleBibtex('bib-2003')">BibTeX</button>
+        </div>
+        <pre id="bib-2003" class="bibtex-box">@article{penaranda2003,
+author = {Pe\~naranda-V\'elez, Victor},
+title = {Desarrollo de algoritmos en matlab de las curvas de relaciones hidr\'aulicas para secci\'on transversal circular},
+journal = {{Ciencia e Ingenier\'ia Neogranadina}},
+year = {2003},
+number = {13},
+pages = {82--92}
+}</pre>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Victor Peñaranda-Vélez. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Sync Dark/Light Theme with index.html via localStorage
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      } else {
+        root.removeAttribute("data-theme");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      localStorage.setItem("theme", nextTheme);
+    });
+
+    // Filter Publications by Category
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const pubCards = document.querySelectorAll(".pub-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const category = btn.getAttribute("data-filter");
+        pubCards.forEach((card) => {
+          if (category === "all" || card.getAttribute("data-category") === category) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // Toggle BibTeX Citation Box
+    function toggleBibtex(id) {
+      const box = document.getElementById(id);
+      box.classList.toggle("open");
+    }
+  </script>
+
+</body>
+</html>
